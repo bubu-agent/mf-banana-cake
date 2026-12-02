@@ -28,8 +28,16 @@ def main() -> None:
     # including the trailing newline the file carries.
     assert 1 <= len(RECIPE) + 1 <= 1000, len(RECIPE) + 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(OUTPUT_DIR, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(RECIPE + "\n")
+    # Round-trip validation: read the file back and re-check the gate
+    # on what was actually written, not just on the constant.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == RECIPE + "\n", "entry.txt does not match the recipe"
+    assert 1 <= len(written) <= 1000, len(written)
+    assert written.strip(), "entry must not be only whitespace"
 
 
 if __name__ == "__main__":
